@@ -113,7 +113,7 @@ impl Discord {
                                 .contains(&ctx.author().id))
                     })
                 }),
-                commands: commands::get_all(),
+                commands: commands::get_all()?,
                 on_error: |err| {
                     Box::pin(async move {
                         log::warn!("{err}");

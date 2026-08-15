@@ -245,7 +245,7 @@ mod proptests {
                 })
         ) {
             let out = super::ellipsis_string(s, len);
-            assert!(out.chars().count() == len);
+            assert_eq!(out.chars().count(), len);
             assert!(len == 0 || out.ends_with(super::ELLIPSIS));
         }
 

@@ -1,4 +1,7 @@
+use std::time::Duration;
+
 use crate::Result;
+use color_eyre::eyre::eyre;
 use poise::{Command, command, samples::HelpConfiguration};
 
 mod gib;
@@ -84,8 +87,8 @@ async fn help(
     Ok(())
 }
 
-pub(super) fn get_all() -> Vec<Command<PoiseData, crate::Error>> {
-    vec![
+pub(super) fn get_all() -> crate::Result<Vec<Command<PoiseData, crate::Error>>> {
+    let mut commands = vec![
         gib::gib(),
         ranks::join(),
         ranks::leave(),
@@ -96,5 +99,15 @@ pub(super) fn get_all() -> Vec<Command<PoiseData, crate::Error>> {
         help(),
         #[cfg(feature = "openai")]
         think(),
-    ]
+    ];
+    for command in &mut commands {
+        let mut cooldowns = command
+            .cooldown_config
+            .write()
+            .map_err(|_| eyre!("poisoned lock"))?;
+        if cooldowns.user.is_none() {
+            cooldowns.user = Some(Duration::from_secs(1));
+        }
+    }
+    Ok(commands)
 }
