@@ -219,7 +219,7 @@ pub async fn leave(ctx: Context<'_>, ranks: Vec<String>) -> Result<()> {
 }
 
 /// Join/leave a rank
-#[command(prefix_command, category = "Ranks")]
+#[command(prefix_command, category = "Ranks", hide_in_help)]
 pub async fn rank(ctx: Context<'_>, ranks: Vec<String>) -> Result<()> {
     handle_joinleave(
         &ctx,
