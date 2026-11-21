@@ -13,14 +13,14 @@ repository = "https://github.com/Atte/discord-bot"
 skip_optional_dependencies = true
 
 [dependencies]
-async-openai = { version = "0.41", optional = true, features = [
+async-openai = { version = "0.43", optional = true, features = [
     "chat-completion",
 ] }
 async-trait = "0.1"
 base64 = "0.23"
 bson = { version = "3.1", features = ["chrono-0_4"] }
 bytes = "1.12"
-cached = { version = "2.0", features = ["async"] }
+cached = { version = "4.1", features = ["async"] }
 chrono = { version = "0.4", features = ["serde"] }
 color-eyre = "0.6"
 conv = "0.3"
@@ -28,19 +28,20 @@ derivative = "2.2"
 derive_more = { version = "2.1", features = ["as_ref", "deref", "display"] }
 env_logger = "0.11"
 futures = "0.3"
+indexmap = "2.14.2"
 itertools = "0.15"
 lazy-regex = "3.6"
 log = "0.4"
 maplit = "1.0"
 mexprp = { version = "0.3", default-features = false }
-mongodb = { version = "3.8", default-features = false, features = [
+mongodb = { version = "3.10", default-features = false, features = [
     "compat-3-3-0",
     "bson-3",
     "rustls-tls",
     "dns-resolver",
 ] }
 once_cell = "1.21"
-poise = "0.6"
+poise = "0.7"
 rand = "0.10"
 rand_pcg = "0.10"
 reqwest = { version = "0.13", default-features = false, features = [
@@ -54,10 +55,10 @@ serde = { version = "1.0", features = ["derive"] }
 serde-inline-default = "1.0"
 serde_json = "1.0"
 serde_repr = { version = "0.1", optional = true }
-serde_with = { version = "3.22", features = ["chrono_0_4"] }
+serde_with = { version = "3.25", features = ["chrono_0_4"] }
 serenity = "0.12"
 tabwriter = "1.4"
-tokio = { version = "1.53", features = [
+tokio = { version = "1.54", features = [
     "fs",
     "macros",
     "sync",
@@ -65,17 +66,17 @@ tokio = { version = "1.53", features = [
     "rt-multi-thread",
 ] }
 tokio-stream = { version = "0.1", optional = true }
-toml = { version = "1.1", default-features = false, features = [
+toml = { version = "1.2", default-features = false, features = [
     "parse",
     "serde",
 ] }
-zip = { version = "8.6", default-features = false, features = [
+zip = { version = "9.8", default-features = false, features = [
     "deflate",
     "time",
 ] }
 
 [dev-dependencies]
-proptest = "1.11"
+proptest = "1.12"
 
 [features]
 default = []

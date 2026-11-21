@@ -10,7 +10,7 @@ use serenity::all::{
 use super::{ConfigKey, get_data, log_channel};
 
 #[cached(
-    ttl = 60,
+    ttl_secs = 60,
     sync_writes = "default",
     key = "GuildId",
     convert = "{guild}"

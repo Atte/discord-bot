@@ -57,8 +57,8 @@ oneoff_subcalendars = [3929522]
 location = "https://berrytube.tv/"
 
 [openai]
-api_url = "https://api.scaleway.ai/v1"
-api_key = "$SCALEWAY_API_KEY"
+api_url = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
+api_key = "$OVH_API_KEY"
 model = "gpt-oss-120b"
 
 temperature = 0.8

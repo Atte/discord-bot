@@ -89,7 +89,7 @@ impl Discord {
             })
             .options(FrameworkOptions {
                 prefix_options: PrefixFrameworkOptions {
-                    prefix: Some(config.discord.command_prefix.to_string()),
+                    prefix: Some(config.discord.command_prefix.to_string().into()),
                     mention_as_prefix: false,
                     edit_tracker: Some(Arc::new(EditTracker::for_timespan(Duration::from_secs(
                         3600,

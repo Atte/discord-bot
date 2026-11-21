@@ -2,16 +2,17 @@ use std::time::Duration;
 
 use crate::Result;
 use color_eyre::eyre::eyre;
-use poise::{Command, command, samples::HelpConfiguration};
+use poise::{Command, command};
 
 mod gib;
+mod help;
 mod ranks;
 mod roll;
 
 use super::{Context, PoiseData};
 
 /// pong
-#[command(prefix_command, category = "Misc", track_deletion)]
+#[command(prefix_command, track_deletion)]
 async fn ping(ctx: Context<'_>) -> Result<()> {
     ctx.reply("Pong!").await?;
     Ok(())
@@ -19,7 +20,7 @@ async fn ping(ctx: Context<'_>) -> Result<()> {
 
 /// Toggle showing "thinking" when generating LLM responses to you (if supported by the current model)
 #[cfg(feature = "openai")]
-#[command(prefix_command, category = "Misc", track_deletion)]
+#[command(prefix_command, track_deletion)]
 async fn think(ctx: Context<'_>) -> Result<()> {
     use crate::discord::{DbKey, get_data};
     use bson::{Document, doc};
@@ -70,23 +71,6 @@ async fn think(ctx: Context<'_>) -> Result<()> {
     Ok(())
 }
 
-/// List commands, or show help for a specific command
-#[command(prefix_command, category = "Misc", invoke_on_edit, track_deletion)]
-async fn help(
-    ctx: Context<'_>,
-    #[description = "Specific command to show help about"] command: Option<String>,
-) -> Result<()> {
-    poise::builtins::help(
-        ctx,
-        command.as_deref(),
-        HelpConfiguration {
-            ..Default::default()
-        },
-    )
-    .await?;
-    Ok(())
-}
-
 pub(super) fn get_all() -> crate::Result<Vec<Command<PoiseData, crate::Error>>> {
     let mut commands = vec![
         gib::gib(),
@@ -96,9 +80,9 @@ pub(super) fn get_all() -> crate::Result<Vec<Command<PoiseData, crate::Error>>> 
         ranks::ranks(),
         roll::roll(),
         ping(),
-        help(),
         #[cfg(feature = "openai")]
         think(),
+        help::help(),
     ];
     for command in &mut commands {
         let mut cooldowns = command

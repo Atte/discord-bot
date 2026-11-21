@@ -11,7 +11,6 @@ use serenity::utils::MessageBuilder;
 /// Example: 1d6 + 2d20 - 3
 #[command(
     prefix_command,
-    category = "Misc",
     aliases("calc", "calculate", "calculator"),
     invoke_on_edit,
     track_deletion
