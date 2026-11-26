@@ -208,7 +208,6 @@ impl OpenAi {
             .temperature(self.config.temperature)
             .top_p(self.config.top_p)
             .max_tokens(self.config.max_tokens)
-            .max_completion_tokens(self.config.max_tokens)
             .messages(messages.clone());
 
         let args = args.build()?;

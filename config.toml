@@ -59,7 +59,8 @@ location = "https://berrytube.tv/"
 [openai]
 api_url = "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
 api_key = "$OVH_API_KEY"
-model = "gpt-oss-120b"
+model = "qwen3-235b-a22b-instruct-2507"
+tools = false
 
 temperature = 0.8
 top_p = 1.0
